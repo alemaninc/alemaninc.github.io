@@ -22,8 +22,8 @@ const expositionFunctions = [
 ]
 function mainDivImage() {
 	let progress = (Date.now()/1e4)%1
-	if (progress < 0.5) return "repeating-radial-gradient(circle,hsl(270 100% "+(20-progress*20)+"%),hsl(270 100% 20%) "+(progress*20)+"%, hsl(270 100% 10%) "+(10+progress*20)+"%, hsl(270 100% "+(20-progress*20)+"%) 20%)"
-	else return "repeating-radial-gradient(circle,hsl(270 100% "+(progress*20)+"%),hsl(270 100% 10%) "+(progress*20-10)+"%, hsl(270 100% 20%) "+(progress*20)+"%, hsl(270 100% "+(progress*20)+"%) 20%)"
+	if (progress < 0.5) return "repeating-radial-gradient(circle,hsl(240 100% "+(20-progress*20)+"%),hsl(240 100% 20%) "+(progress*20)+"%, hsl(240 100% 10%) "+(10+progress*20)+"%, hsl(240 100% "+(20-progress*20)+"%) 20%)"
+	else return "repeating-radial-gradient(circle,hsl(240 100% "+(progress*20)+"%),hsl(240 100% 10%) "+(progress*20-10)+"%, hsl(240 100% 20%) "+(progress*20)+"%, hsl(240 100% "+(progress*20)+"%) 20%)"
 }
 for (let i=0;i<12;i++) {
 	d.element("mainDiv").innerHTML += "<div class=\"node\" id=\"node"+i+"\" style=\"display:none\" onClick=\"nodeAction('"+i+"')\"><h4 id=\"node"+i+"Heading\"></h4><hr><p id=\"node"+i+"Description\"></p></div>"
@@ -31,10 +31,10 @@ for (let i=0;i<12;i++) {
 const nodeHeight = d.element("dummyNode").offsetHeight
 const nodeWidth = d.element("dummyNode").offsetWidth
 function maxNodes() {
-	return Math.floor((1+d.element("mainDiv").offsetHeight/(nodeHeight+20))/2)*Math.floor((1+d.element("mainDiv").offsetWidth/(nodeWidth+20))/2)
+	return Math.round(Math.floor(d.element("mainDiv").offsetHeight / (nodeHeight + 20)) * Math.floor(d.element("mainDiv").offsetWidth / (nodeWidth + 20)) * 2 / 3);
 }
 function numberOfNodes() {
-	return Math.min(12,nodes.length,maxNodes()>6?Math.floor(5.5+Math.sqrt(maxNodes()-5.75)):maxNodes())
+	return (maxNodes() > 24) ? 12 : (maxNodes() > 6) ? (Math.floor(maxNodes() / 3) + 4) : maxNodes();
 }
 var currentNodes = Array(12).fill({id:-1,coordinates:[-999,-999],animationStart:Infinity})
 var unusedNodes = []
@@ -56,18 +56,17 @@ function prepNode(id) {
 		let coordinateAttempts = 0 // after 100 attempts the nodes will simply overlap instead of the page crashing
 		do {
 			nextCoordinates = [ranint(10,document.getElementById("mainDiv").offsetWidth-nodeWidth-10),ranint(10,document.getElementById("mainDiv").offsetHeight-nodeHeight-10)]
-		} while (checkCoordinatesForOverlap(currentNodes.map(x=>x.coordinates),nextCoordinates))
+			coordinateAttempts++;
+		} while (checkCoordinatesForOverlap(currentNodes.map(x=>x.coordinates),nextCoordinates) && (coordinateAttempts < 100))
 		let nextId
 		do {
 			nextId = getNextNodeId()
 		} while (currentNodes.map(x=>x.id).includes(nextId))
 		currentNodes[id] = {id:nextId,coordinates:nextCoordinates,animationStart:Date.now()+8000*Math.random()}
-		let marker = nodes[nextId].marker ?? "basic"
-		let color = (markerData[marker]===undefined)?"0,0,255":markerData[marker].color
-		d.element("node"+id).style["background-color"] = "rgba("+color+",0.25)"
-		d.element("node"+id).style.color = "rgb("+color+")"
+		d.element("node"+id).style["background-color"] = markerData[nodes[nextId].marker]?.colors.dark ?? "rgb(0, 0, 51)";
+		d.element("node"+id).style.color = markerData[nodes[nextId].marker]?.colors.light ?? "rgb(0, 0, 255)";
 		d.innerHTML("node"+id+"Heading",nodes[nextId].name)
-		if (markerData[nodes[nextId].marker] !== undefined) d.element("node"+id+"Heading").innerHTML += "<br><span style=\"font-size:12px;font-weight:400\">"+markerData[nodes[nextId].marker].nodeDesc+"</span>"
+		if (nodes[nextId].marker !== undefined) d.element("node"+id+"Heading").innerHTML += "<br><span style=\"font-size:12px;font-weight:400\">"+markerData[nodes[nextId].marker].nodeDesc+"</span>"
 		d.innerHTML("node"+id+"Description",nodes[nextId].outline)
 		d.element("node"+id).style.left = nextCoordinates[0]+"px"
 		d.element("node"+id).style.top = nextCoordinates[1]+"px"
@@ -85,7 +84,7 @@ function nodeAction(id) {
 		node.onClick()
 	} else {
 		d.display("popupTab","inline-block")
-		d.innerHTML("popup",(Object.keys(markerData).includes(node.marker)?("<p style=\"color:rgb("+(markerData[node.marker].color??"0,0,255")+")\">"+markerData[node.marker].popupDesc+"</p>"):"")+node.description+"<br><a href=\""+node.link+"\" target=\"_blank\"><button>Open</button></a><button onClick=\"d.display('popupTab','none')\">Close</button>")
+		d.innerHTML("popup",(Object.keys(markerData).includes(node.marker)?("<p style=\"color: "+(markerData[node.marker]?.colors.light ?? "rgb(0,0,255)")+"\">"+markerData[node.marker].popupDesc+"</p>"):"")+node.description+"<br><a href=\""+node.link+"\" target=\"_blank\"><button>Open</button></a><button onClick=\"d.display('popupTab','none')\">Close</button>")
 	}
 }
 var expositionProgress = 0

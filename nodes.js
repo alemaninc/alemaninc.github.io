@@ -3,7 +3,8 @@ const nodes = [
 		name:"alemaninc's homepage",
 		link:"https://alemaninc.github.io/",
 		outline:"Best website ever",
-		description:"<ul><span style=\"color:#dc143c\">"+["Hi","You are here","You are trapped here","I̶n̴f̵i̷n̴i̴t̵e̶","E̸t̸e̶r̵n̷a̸l̸","F̵o̶r̴e̶v̸e̸r̸"].map(x=>"<li style=\"list-style-type:'♅ '\">"+x+".</li>").join("")+"</span><li>This link will just take you back to the start of the animation.</li><li>But if you want to see it again, by all means have a click!</li><li>Only at alemaninc.</li>"
+		description:"<ul><span style=\"color:#dc143c\">"+["Hi","You are here","You are trapped here","I̶n̴f̵i̷n̴i̴t̵e̶","E̸t̸e̶r̵n̷a̸l̸","F̵o̶r̴e̶v̸e̸r̸"].map(x=>"<li style=\"list-style-type:'♅ '\">"+x+".</li>").join("")+"</span><li>This link will just take you back to the start of the animation.</li><li>But if you want to see it again, by all means have a click!</li><li>Only at alemaninc.</li>",
+		marker:"highlight"
 	},
 	{
 		name:"Exotic Matter Dimensions",
@@ -28,7 +29,7 @@ const nodes = [
 		name:"The Ultimate Unit Converter",
 		link:"https://alemaninc.github.io/Ultimate-Unit-Converter/",
 		outline:"One converter to rule them all and in the darkness bind them",
-		description:nodeBulletPointGenerator(["Have you ever found yourself needing to convert between megalines and maxwells? Probably not.","But if you ever do, we have the solution.","Convert between all manner of units quickly and accurately with alemaninc's only product without more than 100 bugs.","Hasn't been updated in over "+(new Date().getUTCFullYear()===2023?"a year":((new Date().getUTCFullYear()-2022)+" years"))+" and probably never will be, but nobody uses this anyways so what's the point?","Only at alemaninc."])
+		description:nodeBulletPointGenerator(["Have you ever found yourself needing to convert between megalines and maxwells? Probably not.","But if you ever do, we have the solution.","Convert between all manner of units quickly and accurately with alemaninc's only product without more than 100 bugs.","Hasn't been updated in over "+(new Date().getUTCFullYear()-2022)+" years and probably never will be, but nobody uses this anyways so what's the point?","Only at alemaninc."])
 	},
 	{
 		name:"Zip Points",
@@ -54,11 +55,73 @@ const nodes = [
 		outline:"alemaninc prefers <code>localStorage</code>.",
 		description:nodeBulletPointGenerator(["Click the cookie to get cookies.","Spend your cookies to get more cookies.","Can you reach 1 <i>trevigintillion</i> cookies?<br>(That's 1"+Array(25).join("&nbsp;000")+" for any grade schoolers out there)"]),
 		marker:"bootleg"
-	}
+	},
+	{
+		name:"Exotic Matter Dimensions ripoff",
+		link:"https://ivark.github.io/AntimatterDimensions/",
+		outline:"#2 best game ever",
+		description:nodeBulletPointGenerator(["You are an entity in a multiverse of antimatter.","Make antimatter.","Spend antimatter.","Crunch antimatter.","Reset all your progress for an actual reward.","Actually challenge Celestials.","Brag about your progress on not only <i>their</i> Discord, but <i>our</i> one too.","Lots more.","Only at Hevipelle's."]),
+		marker:"bootleg"
+	},
+	{
+		name:"Synergism",
+		link:"https://synergism.cc/",
+		outline:"Cursed be ye who try to optimize this",
+		description:nodeBulletPointGenerator(["Did we say <i>Synergism</i>?","We meant to say <i>Spreadsheet</i>.","No, for real, you can't play this without one.","If you've got our one, though, by all means jump down the rabbit hole!","If you've got anyone else's you're missing out."]),
+		marker:"bootleg"
+	},
+	{
+		name:"Zip Points",
+		link:"https://xhwzwka.github.io/Zip-Points/",
+		outline:"Like a turnstile",
+		description:nodeBulletPointGenerator(["A very charming and quaint game with many hours of content.", "Only at Xhwz Wka."]),
+		marker:"bootleg"
+	},
+	{
+		name:"Memento",
+		link:"https://xhwzwka.github.io/Zip-Points/",
+		outline:"Stay in school forever",
+		description:nodeBulletPointGenerator(["Create your own question sets with infinitely many layers of nested questions!", "Generate custom exams from your question sets, and play through them!", "Supports over a dozen useless features no one asked for. Oh, we're adding random numbers to questions and LaTeX soon. I wonder if this will take as long to release as EMD...?", "Only at alemaninc."]),
+		marker:"highlight"
+	},
+	{
+		name:"Ordinal Project 01 (UaIT)",
+		link:"https://xhwzwka.github.io/Zip-Points/",
+		outline:"OMCCDV Touhou??? :0",
+		description:nodeBulletPointGenerator(["Today is Annuation! Every year, on this night, the Ministry of Anarchy holds a firework show for the whole Capitol.<br><br>But now is no time for jubilation. Seismographs throughout the city have been acting up all day! The source of the vibrations seems to be the Annuation Mountain, an extinct volcano visible from the Capitol's shoreline.", "Play as Luigin through a lengthy Touhou-style extra stage, shooting down enemies, avoiding bullets and collecting items.", "EMD expies as bosses??? :0", "<span style=\"text-decoration: line-through;\">Only at alemaninc.</span> Credit to ZUN and Tokiko Tatsunagi."]),
+		marker:"highlight"
+	},
+	{
+		name:"Cubic Combo Website",
+		link:"https://xhwzwka.github.io/Zip-Points/",
+		outline:"Front page of OMCCDV",
+		description:nodeBulletPointGenerator(["<span style=\"color: #0000ff; font-weight: 700;\">Lua error: Lua error 537: Description omitted. Please tell The Opposition about this.</span>", "Only at alemaninc.", "Only at Xhwz Wka.", "Only at Soragaku-M's."]),
+		marker:"bootleg"
+	},
 ]
 function nodeBulletPointGenerator(arr){return "<ul>"+arr.map(x=>"<li>"+x+"</li>").join("")+"</ul>"}
 const markerData = {
-	highlight:{color:"0,255,255",nodeDesc:"Highlight",popupDesc:"This is the best alemaninc could do. How pathetic..."},
-	bootleg:{color:"255,0,0",nodeDesc:"Not by alemaninc! Be careful.",popupDesc:"alemaninc has no control over what goes on on this website, so if you download a virus that is entirely your problem. Sorry!"},
-	clickable:{color:"153,102,0",nodeDesc:"Try clicking this!"} // popups don't exist for these
+	highlight: {
+		colors: {
+			light: "rgb(0, 255, 255)",
+			dark: "rgb(0, 51, 51)"
+		},
+		nodeDesc: "Highlight",
+		popupDesc: "This is the best alemaninc could do. How pathetic..."
+	},
+	bootleg: {
+		colors: {
+			light: "rgb(255, 0, 0)",
+			dark: "rgb(51, 0, 0)"
+		},
+		nodeDesc:"Not by alemaninc! Be careful.",
+		popupDesc:"alemaninc has no control over what goes on on this website, so if you download a virus that is entirely your problem. Sorry!"
+	},
+	clickable: { // popups don't exist for these
+		colors: {
+			light: "rgb(153, 102, 0)",
+			dark: "rgb(31, 20, 0)"
+		},
+		nodeDesc:"Try clicking this!"
+	}
 }
