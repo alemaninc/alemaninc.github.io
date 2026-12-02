@@ -84,7 +84,7 @@ function nodeAction(id) {
 		node.onClick()
 	} else {
 		d.display("popupTab","inline-block")
-		d.innerHTML("popup",(Object.keys(markerData).includes(node.marker)?("<p style=\"color: "+(markerData[node.marker]?.colors.light ?? "rgb(0,0,255)")+"\">"+markerData[node.marker].popupDesc+"</p>"):"")+node.description+"<br><a href=\""+node.link+"\" target=\"_blank\"><button>Open</button></a><button onClick=\"d.display('popupTab','none')\">Close</button>")
+		d.innerHTML("popup","<h3>" + (node.fullName ?? node.name) + "</h3>" + (Object.keys(markerData).includes(node.marker)?("<p style=\"color: "+(markerData[node.marker]?.colors.light ?? "rgb(0,0,255)")+"\">"+markerData[node.marker].popupDesc+"</p>"):"")+node.description+"<br><a href=\""+node.link+"\" target=\"_blank\"><button>Open</button></a><button onClick=\"d.display('popupTab','none')\">Close</button>")
 	}
 }
 var expositionProgress = 0

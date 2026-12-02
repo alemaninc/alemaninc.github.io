@@ -43,12 +43,12 @@ const nodes = [
 		outline:"Not related to alemaninc at all",
 		description:nodeBulletPointGenerator(["Do you play <i>Synergism</i> by Platonic?","Do you ever find yourself wondering if it's worth your time to enter Challenge 15?","How about which to choose from among Flame, Blaze or Inferno?","What about the best time to buy PL-AT?","Here's an arbitrary assortment of weird calculators and optimizers.","We are genuinely surprised no one else thought of this before us.","Only at alemaninc.","PS: Please don't get addicted to a game requiring this many spreadsheets again."])
 	},
-	{
+/*	{
 		name:"TemPastebin",
 		link:"https://github.com/alemaninc/Temp/blob/main/index.html",
 		outline:"7 lines of code (no, literally)",
 		description:nodeBulletPointGenerator(["We all know about Pastebin.","We all know how notoriously unreliable it is.","Why would anyone ever use Pastebin when this is around?","All you need to do is make a copy of the GitHub repository and insert your paste into line 5!","It's just like a temporary Pastebin. A temPastebin, if you like.","Only at alemaninc."])
-	},
+	}, */
 	{
 		name:"Browser Cookies",
 		link:"https://orteil.dashnet.org/cookieclicker/",
@@ -79,21 +79,22 @@ const nodes = [
 	},
 	{
 		name:"Memento",
-		link:"https://xhwzwka.github.io/Zip-Points/",
+		link:"https://alemaninc.github.io/Memento/",
 		outline:"Stay in school forever",
 		description:nodeBulletPointGenerator(["Create your own question sets with infinitely many layers of nested questions!", "Generate custom exams from your question sets, and play through them!", "Supports over a dozen useless features no one asked for. Oh, we're adding random numbers to questions and LaTeX soon. I wonder if this will take as long to release as EMD...?", "Only at alemaninc."]),
 		marker:"highlight"
 	},
 	{
 		name:"Ordinal Project 01 (UaIT)",
-		link:"https://xhwzwka.github.io/Zip-Points/",
+		fullName: "Ordinal Project 01: Unresponsive and Irresponsible Terraforming",
+		link:"https://alemaninc.github.io/Ordinal-Project-01/",
 		outline:"OMCCDV Touhou??? :0",
 		description:nodeBulletPointGenerator(["Today is Annuation! Every year, on this night, the Ministry of Anarchy holds a firework show for the whole Capitol.<br><br>But now is no time for jubilation. Seismographs throughout the city have been acting up all day! The source of the vibrations seems to be the Annuation Mountain, an extinct volcano visible from the Capitol's shoreline.", "Play as Luigin through a lengthy Touhou-style extra stage, shooting down enemies, avoiding bullets and collecting items.", "EMD expies as bosses??? :0", "<span style=\"text-decoration: line-through;\">Only at alemaninc.</span> Credit to ZUN and Tokiko Tatsunagi."]),
 		marker:"highlight"
 	},
 	{
 		name:"Cubic Combo Website",
-		link:"https://xhwzwka.github.io/Zip-Points/",
+		link:"https://soragaku-m.github.io/cubic-combo-website/",
 		outline:"Front page of OMCCDV",
 		description:nodeBulletPointGenerator(["<span style=\"color: #0000ff; font-weight: 700;\">Lua error: Lua error 537: Description omitted. Please tell The Opposition about this.</span>", "Only at alemaninc.", "Only at Xhwz Wka.", "Only at Soragaku-M's."]),
 		marker:"bootleg"

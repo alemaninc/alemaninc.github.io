@@ -30,7 +30,11 @@ button {
 	cursor: pointer;
 }
 li {
-	padding-bottom: 6px;
+	padding-bottom: 8px;
+}
+p {
+	margin-top: 8px;
+	margin-bottom: 8px;
 }
 .node h4::after {
 	font-size:12px;
@@ -54,9 +58,9 @@ li {
 	width:60vw;
 	height:60vh;
 	border-radius:24px;
-	background-image:radial-gradient(circle,rgba(0,0,102,0.75),rgba(0,0,51,0.75));
+	background-image:radial-gradient(circle,rgba(0,0,68,0.9),rgba(0,0,34,0.9));
 	border-style:solid;
-	border-color:#330066;
+	border-color:#000066;
 	border-width:3px;
 	z-index:4;
 	overflow:auto;
